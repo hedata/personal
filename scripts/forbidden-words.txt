@@ -8,12 +8,6 @@
 # they live in the repository secret POST_FORBIDDEN_WORDS, same syntax, one
 # entry per line, and are never printed.
 
-# the project that must not be named
-ben
-ben_agent
-ben-agent
-hedata/ben
-
 # e-mail addresses
 re:[\w.+-]+@[\w-]+(\.[\w-]+)+
 

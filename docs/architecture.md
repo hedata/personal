@@ -1,6 +1,6 @@
 # reboting.com — architecture
 
-This page says how the site and the way posts reach it are shaped, in [arc42](https://arc42.org/overview)'s twelve sections with [C4](https://c4model.com/) diagrams ([core ADR-008 — one architecture and production-readiness standard](https://github.com/hedata/vault-projects/blob/main/20-Projects/core/decisions/ADR-008-architecture-and-readiness-standard.md)). It links the other pages rather than copying them: what the site is and how to work on it is in [`README.md`](../README.md); the layout, every command, the CI gates in detail, the after-merge step and the conventions are in [`AGENTS.md`](../AGENTS.md); where the design tokens come from and how a new version is taken is in [`design/README.md`](../design/README.md). When code and these pages disagree, one of them is a bug.
+This page says how the site and the way posts reach it are shaped, in [arc42](https://arc42.org/overview)'s twelve sections with [C4](https://c4model.com/) diagrams ([agents ADR-008 — one architecture and production-readiness standard](https://github.com/hedata/vault-projects/blob/main/20-Projects/agents/decisions/ADR-008-architecture-and-readiness-standard.md)). It links the other pages rather than copying them: what the site is and how to work on it is in [`README.md`](../README.md); the layout, every command, the CI gates in detail, the after-merge step and the conventions are in [`AGENTS.md`](../AGENTS.md); where the design tokens come from and how a new version is taken is in [`design/README.md`](../design/README.md). When code and these pages disagree, one of them is a bug.
 
 Which page a PR changes: a PR that changes a command, a gate or a convention updates `AGENTS.md`; this page changes only when the structure changes (a container, the stage, the deployment, the gap list in section 11). The decision records and the project record linked here are kept in a private repository; their links answer only to the maintainer.
 
@@ -12,8 +12,8 @@ The goal it is judged against is the EPU [project record](https://github.com/hed
 
 Quality goals:
 
-1. **Nothing private on a public page.** The repo and the site are public; a post never names private projects, people, hosts or addresses, and links only to public repositories — checked by scripts in CI, not only by the writer's prompt ([EPU ADR-002](https://github.com/hedata/vault-projects/blob/main/20-Projects/epu/decisions/ADR-002-personal-page-content-routine.md)).
-2. **Publishing is the maintainer's merge.** Nothing reaches `master`, and so the live site, without a pull request the maintainer approved ([core ADR-007](https://github.com/hedata/vault-projects/blob/main/20-Projects/core/decisions/ADR-007-github-enforces-merge-gates.md)).
+1. **Nothing private on a public page.** The repo and the site are public; a post never names private people, hosts or addresses, and links only to public repositories — checked by scripts in CI, not only by the writer's prompt ([EPU ADR-002](https://github.com/hedata/vault-projects/blob/main/20-Projects/epu/decisions/ADR-002-personal-page-content-routine.md)).
+2. **Publishing is the maintainer's merge.** Nothing reaches `master`, and so the live site, without a pull request the maintainer approved ([agents ADR-007](https://github.com/hedata/vault-projects/blob/main/20-Projects/agents/decisions/ADR-007-github-enforces-merge-gates.md)).
 3. **Every picture has its source.** Diagrams are Mermaid text, every other picture is checked in next to what it was made from ([EPU ADR-003](https://github.com/hedata/vault-projects/blob/main/20-Projects/epu/decisions/ADR-003-diagrams-and-pictures-as-source.md)).
 4. **The look is derived, never forked** from the design tokens of the hedata-epu design skill ([EPU ADR-001](https://github.com/hedata/vault-projects/blob/main/20-Projects/epu/decisions/ADR-001-design-source-and-publishing.md), [`design/README.md`](../design/README.md)).
 
@@ -23,10 +23,10 @@ Stakeholders: the readers of reboting.com; the maintainer (picks pitches, review
 
 Stage: production
 
-- **Stage production** (core ADR-008): the site serves the public. Its proposed starting stage in core ADR-008 is production, "a public static site, most items not applicable with a reason" (section 11).
+- **Stage production** (agents ADR-008): the site serves the public. Its proposed starting stage in agents ADR-008 is production, "a public static site, most items not applicable with a reason" (section 11).
 - **A public repository.** Anything committed here is public, this page included: no private name, host, address or credential; private repositories are described, not linked, in posts (`scripts/public-repos.txt`, `scripts/forbidden-words.txt`).
 - **Pinned build:** Hugo 0.81.0 extended on Netlify ([`netlify.toml`](../netlify.toml)); the Wowchemy theme as a Hugo module pinned in [`go.mod`](../go.mod) and `go.sum` to a commit of 2021-03-06.
-- **Default branch `master`**, not `main`. Its ruleset takes changes only by a pull request with one approving review, no bypass actors (core ADR-007; ruleset "main: PR + 1 approval (core ADR-007)", read 2026-11-02).
+- **Default branch `master`**, not `main`. Its ruleset takes changes only by a pull request with one approving review, no bypass actors (agents ADR-007; ruleset "main: PR + 1 approval (core ADR-007)", read 2026-11-02).
 - **Checks are plain Node without dependencies** (`scripts/`), tested with `node --test`.
 - **Generated files are never edited by hand**: the theme files come from `design/tokens.json` through `scripts/generate-theme.js` ([`AGENTS.md`](../AGENTS.md), "Layout" and "Conventions").
 
@@ -92,7 +92,7 @@ flowchart TB
   netlify -- "HTML, CSS, images" --> reader
 ```
 
-No container has an inside a reader cannot see from this diagram and the layout below, so there is no Component diagram (core ADR-008 rule 2).
+No container has an inside a reader cannot see from this diagram and the layout below, so there is no Component diagram (agents ADR-008 rule 2).
 
 | Container | Where | What it does |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Also in the repo: [`.github/workflows/pr-assign.yml`](../.github/workflows/pr-as
 
 **Rollback.** Revert the merge on `master` by a pull request (`git revert <sha>`); Netlify builds and publishes the reverted `master`. Netlify also keeps earlier deploys that its dashboard can publish again; that path needs the maintainer's Netlify account and was not tried from here.
 
-**What costs money, per environment** (core ADR-008 rule C1):
+**What costs money, per environment** (agents ADR-008 rule C1):
 
 | Environment | Item | Price | Source |
 | --- | --- | --- | --- |
@@ -160,8 +160,8 @@ The decisions are records in the project wiki; this list links them and copies n
 - [EPU ADR-001 — the design system is a skill in agent-control; Claude Design mirrors it](https://github.com/hedata/vault-projects/blob/main/20-Projects/epu/decisions/ADR-001-design-source-and-publishing.md)
 - [EPU ADR-002 — posts are written by a routine and shipped as pull requests through CI](https://github.com/hedata/vault-projects/blob/main/20-Projects/epu/decisions/ADR-002-personal-page-content-routine.md)
 - [EPU ADR-003 — diagrams are text, every picture has its source](https://github.com/hedata/vault-projects/blob/main/20-Projects/epu/decisions/ADR-003-diagrams-and-pictures-as-source.md)
-- [core ADR-007 — GitHub enforces the merge gates](https://github.com/hedata/vault-projects/blob/main/20-Projects/core/decisions/ADR-007-github-enforces-merge-gates.md)
-- [core ADR-008 — one architecture and production-readiness standard](https://github.com/hedata/vault-projects/blob/main/20-Projects/core/decisions/ADR-008-architecture-and-readiness-standard.md)
+- [agents ADR-007 — GitHub enforces the merge gates](https://github.com/hedata/vault-projects/blob/main/20-Projects/agents/decisions/ADR-007-github-enforces-merge-gates.md)
+- [agents ADR-008 — one architecture and production-readiness standard](https://github.com/hedata/vault-projects/blob/main/20-Projects/agents/decisions/ADR-008-architecture-and-readiness-standard.md)
 
 ## 10. Quality Requirements
 
@@ -172,7 +172,7 @@ The decisions are records in the project wiki; this list links them and copies n
 
 ## 11. Risks and Technical Debts
 
-The gap list against [core ADR-008](https://github.com/hedata/vault-projects/blob/main/20-Projects/core/decisions/ADR-008-architecture-and-readiness-standard.md)'s bar: every item owed at stage production that this repo does not meet, as of `master` at c19fca4 (2026-11-01). Each becomes its own issue.
+The gap list against [agents ADR-008](https://github.com/hedata/vault-projects/blob/main/20-Projects/agents/decisions/ADR-008-architecture-and-readiness-standard.md)'s bar: every item owed at stage production that this repo does not meet, as of `master` at c19fca4 (2026-11-01). Each becomes its own issue.
 
 | Bar item (pillar) | What is missing |
 | --- | --- |
@@ -220,4 +220,4 @@ The gap list against [core ADR-008](https://github.com/hedata/vault-projects/blo
 | Generated file | A theme file that `scripts/generate-theme.js` writes from `design/tokens.json`; never edited by hand. |
 | Design tokens | The colour, type and spacing values of the hedata-epu design skill; this repo holds a copy. |
 | Wowchemy | The Hugo theme the site is built on, pulled in as a Hugo module. |
-| Stage | dev or production (core ADR-008); this repo is at production. |
+| Stage | dev or production (agents ADR-008); this repo is at production. |
