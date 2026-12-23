@@ -120,3 +120,14 @@ test('nothing under content/ changed → green', () => {
   assert.equal(r.status, 0, r.out);
   assert.match(r.out, /0 file\(s\) to check/);
 });
+
+test('a post may name ben, but not an address under the site\'s domain', () => {
+  const { parseList, compile, scan } = require('../check-forbidden-words');
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const list = parseList(fs.readFileSync(path.join(__dirname, '..', 'forbidden-words.txt'), 'utf8')).map(compile);
+  const hits = (text) => scan('p.md', text, list, []).length;
+  assert.equal(hits('ben is a learning project, see www.reboting.com and reboting.com'), 0);
+  assert.equal(hits('it runs at ben-x.reboting.com'), 1);
+  assert.equal(hits('it runs at a.www-x.reboting.com'), 1);
+});
